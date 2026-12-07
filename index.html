@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es" class="pulso inicio" data-edicion="publica" data-vivo="https://doorman-cuddly-scoundrel.ngrok-free.dev">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SaludTech · Telemedicina que no se cae</title>
+<meta name="description" content="SaludTech: infraestructura completa para una clínica digital. Cableado normado, red segmentada, clúster que se recupera solo en segundos y portal blindado. Probado con cortes reales.">
+<meta name="theme-color" content="#06090E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- v8 «Lanzamiento» (2026-12-06): página principal con enfoque comercial, como la presentación de un producto listo para el mercado.
+     Cifras iguales al entregable completo (Caps. I–III); lo medido después del informe lleva su fecha. Diapositivas que encajan y se arman
+     al llegar (nada atado a la rueda). Datos en vivo: inicio.js (evento «estado-lab»); movimiento: inicio-mov.js. Sin intro.
+     Sin JavaScript o con «reducir movimiento» se lee completa con los valores finales. Rutas relativas: igual en local y por ngrok.
+     Respaldo de la v7: Sebastian/respaldo-web/inicio-v7-antes-v8-20261206/ -->
+<link rel="preload" href="vendor/fuentes/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script src="compat.js"></script>
+<script src="compat-sintaxis.js"></script>
+<script src="inicio-temprano.js"></script>
+<link rel="stylesheet" href="vendor/saludtech/pulso.css">
+<link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-derecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-portal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cubo" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5M12 12v9M12 12 4 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6H21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mira" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-disco" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-capas" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-micro" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cable" viewBox="0 0 24 24"><path d="M7 3v5M17 3v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-red" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="15" y="16" width="6" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4M6 16v-4h12v4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-servidor" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="14" width="16" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 6.5h.01M8 17.5h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- ============================================================ barra superior: marca · secciones · estado + llamada a la acción -->
+<header class="barra" id="barra">
+  <div class="envoltura barra-fila">
+    <a class="marca" href="./" aria-label="SaludTech, inicio">
+      <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19.5" fill="#0E1A24" stroke="rgba(148,170,196,.28)"/><path d="M8 21h6l3-7 5 13 3-6h7" fill="none" stroke="#3DDBA5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>SaludTech</span>
+    </a>
+    <nav class="barra-enlaces" id="menu" aria-label="Secciones">
+      <a href="#producto" data-grupo="producto">Producto</a>
+      <a href="#prueba" data-grupo="prueba">Prueba en vivo</a>
+      <a href="#resultados" data-grupo="resultados">Resultados</a>
+      <a href="#inversion" data-grupo="inversion">Inversión</a>
+      <a href="#demo" data-grupo="demo">Demo</a>
+      <a href="#equipo" data-grupo="equipo">Equipo</a>
+      <span class="menu-div" aria-hidden="true"></span>
+      <a class="menu-destino" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/portal/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-portal"/></svg>Portal</a>
+      <a class="menu-destino" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/consola-3d.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Consola 3D</a>
+      <a class="menu-destino" href="guia/"><svg aria-hidden="true"><use href="#i-libro"/></svg>Guía</a>
+    </nav>
+    <div class="barra-estado">
+      <span class="chip" id="vivo"><span class="punto"></span><span>Conectando…</span></span>
+      <span class="chip" id="modo" hidden></span>
+      <a class="boton boton-primario boton-barra" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/centro#panorama" target="_blank" rel="noopener"><span>Centro de control</span><svg aria-hidden="true"><use href="#i-derecha"/></svg></a>
+    </div>
+    <button class="barra-boton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- ============================================================ 1 · HÉROE: promesa + prueba en vivo -->
+  <section class="diapo heroe" id="inicio" data-grupo="inicio" aria-labelledby="titular">
+    <div class="heroe-fondo" aria-hidden="true"><i></i><i></i></div>
+    <div class="envoltura heroe-in">
+      <div class="heroe-texto">
+        <span class="chip chip-vivo entra" id="chip-maquinas" style="--i:0"><span class="punto"></span><span>Conectando con el laboratorio…</span></span>
+        <h1 class="heroe-titular entra" id="titular" style="--i:1">Telemedicina que <span class="acento">no se cae.</span></h1>
+        <p class="heroe-lead entra" style="--i:2">La infraestructura completa para una clínica digital: cableado normado, red segmentada, un clúster que se recupera solo en segundos y un portal blindado. <b>Los resultados se midieron en un laboratorio real, apagando servidores de verdad.</b></p>
+        <div class="acciones entra" style="--i:3">
+          <a class="boton boton-primario boton-grande" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/centro#panorama" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pulso"/></svg><span>Ver la demo en vivo</span></a>
+          <a class="boton boton-secundario boton-grande" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/portal/" target="_blank" rel="noopener" id="ir-portal"><svg aria-hidden="true"><use href="#i-portal"/></svg><span>Probar el portal</span></a>
+        </div>
+        <ul class="heroe-pruebas entra" style="--i:4" aria-label="Resultados medidos">
+          <li><b>9,63 s</b><span>para volver a atender tras apagar un servidor</span></li>
+          <li><b>98,06 %</b><span>de conformidad CIS en el servidor web</span></li>
+          <li><b>37/37</b><span>pruebas de segmentación de red</span></li>
+        </ul>
+      </div>
+
+      <!-- maqueta del producto: ventana del centro de control con datos reales del laboratorio -->
+      <div class="producto-ventana entra" style="--i:2" role="group" aria-label="Estado del laboratorio en vivo">
+        <div class="ventana-barra">
+          <span class="ventana-luces" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ventana-titulo">SaludTech · Centro de control</span>
+          <span class="ventana-hora"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span id="hora-lima">--:--:--</span></span>
+        </div>
+        <div class="ventana-cuerpo">
+          <article class="vivo v-red">
+            <p class="vivo-et"><span>Red del laboratorio</span><span class="vivo-sim" id="sim-heroe" hidden>Simulación</span></p>
+            <canvas class="heroe-red" id="red-heroe" aria-hidden="true"></canvas>
+            <p class="vivo-pie">5 máquinas virtuales, la IP flotante del portal y el anfitrión</p>
+          </article>
+          <article class="vivo v-activo">
+            <p class="vivo-et">Nodo activo</p>
+            <p class="vivo-valor" id="nodo-activo">—</p>
+            <p class="vivo-nota" id="nodo-activo-et">leyendo el clúster…</p>
+            <ul class="par-nodos" id="par-nodos" aria-label="Rol de cada nodo del clúster">
+              <li data-n="nodo1"><span class="punto"></span><b>nodo1</b><span>—</span></li>
+              <li data-n="nodo2"><span class="punto"></span><b>nodo2</b><span>—</span></li>
+            </ul>
+          </article>
+          <article class="vivo v-latido heroe-ecg">
+            <p class="vivo-et"><span>Latido del clúster</span><span class="chip chip-mini" id="chip-portal"><span class="punto"></span><span>portal …</span></span></p>
+            <svg viewBox="0 0 600 100" preserveAspectRatio="none" id="ecg-heroe" aria-hidden="true"><path class="ecg-base" d="M0 62 H600"/><path class="ecg-traza"/><path class="ecg-viajero"/></svg>
+            <p class="ecg-rotulo">Corosync · en vivo</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="envoltura confianza entra" style="--i:5">
+      <p>Diseñado y verificado con</p>
+      <ul aria-label="Normas y marcos aplicados">
+        <li>ANSI/TIA-568.2-D</li><li>TIA-569-E · 606-D · 607-D</li><li>IEEE 802.1Q</li><li>CIS Controls v8.1</li><li>CIS Benchmark RHEL 10</li><li>TLS 1.3 · RFC 8446</li><li>Ley N.º 29733</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2 · EL PROBLEMA: lo que cuesta no tenerlo (línea base del Cap. I) -->
+  <section class="diapo problema" id="problema" data-grupo="inicio" aria-labelledby="t-problema">
+    <div class="envoltura">
+      <div class="cab entra" style="--i:0">
+        <p class="sobretitulo"><span class="sobre-num">01</span>El problema</p>
+        <h2 class="titular" id="t-problema">Cada hora caída son <span class="tenue">consultas canceladas.</span></h2>
+        <p class="cab-lead">Así estaba la sede de cuatro pisos de SaludTech Perú antes del proyecto: la demanda de teleconsultas creció más rápido que su infraestructura.</p>
+      </div>
+      <div class="dolor">
+        <article class="dolor-item entra" style="--i:1"><b class="cifra">&gt; 2 h</b><h3>sin servicio si caía un servidor</h3><p>Portal e historia clínica en servidores sueltos: un solo punto de falla.</p></article>
+        <article class="dolor-item entra" style="--i:2"><b class="cifra">92,5 %</b><h3>de disponibilidad mensual</h3><p>El 7,5 % del mes, los pacientes no podían entrar.</p></article>
+        <article class="dolor-item entra" style="--i:3"><b class="cifra">1 red</b><h3>para todo</h3><p>Consultorios, administración y servidores juntos, sin VLAN ni ACL.</p></article>
+        <article class="dolor-item entra" style="--i:4"><b class="cifra">38 %</b><h3>de conformidad de seguridad</h3><p>TLS 1.0 y 1.1 aceptados, SELinux en permisivo y cableado sin certificar.</p></article>
+      </div>
+      <p class="remate entra" style="--i:5"><span>Causa raíz:</span> la infraestructura creció a parches, sin normas ni un marco de seguridad. <b>Por eso la solución rehace las cuatro capas a la vez.</b></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3 · EL PRODUCTO: cinco capas (pestañas; la red cambia con cada una) -->
+  <section class="diapo producto" id="producto" data-grupo="producto" aria-labelledby="t-producto">
+    <div class="envoltura">
+      <div class="cab entra" style="--i:0">
+        <p class="sobretitulo"><span class="sobre-num">02</span>La solución</p>
+        <h2 class="titular" id="t-producto">Cinco capas. <span class="tenue">Un solo sistema.</span></h2>
+      </div>
+      <div class="capas">
+        <div class="capas-lista entra" style="--i:1" role="tablist" aria-label="Las cinco capas" id="capas-tabs">
+          <button role="tab" id="tab-cableado" aria-controls="panel-cableado" aria-selected="true" data-modo="cableado"><span class="capa-num">01</span><svg aria-hidden="true"><use href="#i-cable"/></svg><span class="capa-nom">Cableado<small>Capa física normada</small></span><i class="capa-barra" aria-hidden="true"></i></button>
+          <button role="tab" id="tab-vlan" aria-controls="panel-vlan" aria-selected="false" data-modo="vlan"><span class="capa-num">02</span><svg aria-hidden="true"><use href="#i-red"/></svg><span class="capa-nom">Redes<small>6 VLAN con ACL</small></span><i class="capa-barra" aria-hidden="true"></i></button>
+          <button role="tab" id="tab-cluster" aria-controls="panel-cluster" aria-selected="false" data-modo="cluster"><span class="capa-num">03</span><svg aria-hidden="true"><use href="#i-servidor"/></svg><span class="capa-nom">Clúster<small>Alta disponibilidad</small></span><i class="capa-barra" aria-hidden="true"></i></button>
+          <button role="tab" id="tab-web" aria-controls="panel-web" aria-selected="false" data-modo="web"><span class="capa-num">04</span><svg aria-hidden="true"><use href="#i-candado"/></svg><span class="capa-nom">Servicios<small>Portal bastionado</small></span><i class="capa-barra" aria-hidden="true"></i></button>
+          <button role="tab" id="tab-ataque" aria-controls="panel-ataque" aria-selected="false" data-modo="ataque"><span class="capa-num">05</span><svg aria-hidden="true"><use href="#i-mira"/></svg><span class="capa-nom">Ethical hacking<small>Seguridad verificada</small></span><i class="capa-barra" aria-hidden="true"></i></button>
+        </div>
+        <div class="capas-escena entra" style="--i:2">
+          <canvas id="red-historia" aria-label="Red de las 5 máquinas: cambia con cada capa" role="img"></canvas>
+          <div class="escena-hud"><span class="chip" id="hud-eje"><span class="punto ok"></span><span>Capa 1 · cableado</span></span><span class="leyenda-zonas" id="leyenda-zonas" hidden><i style="--c:#6CC4FF">servidores</i><i style="--c:#FF8A5B">DMZ</i><i style="--c:#B794F6">usuarios</i><i style="--c:#8A98A8">gestión</i></span></div>
+        </div>
+        <div class="capas-paneles entra" style="--i:3">
+          <article class="capa-panel" role="tabpanel" id="panel-cableado" aria-labelledby="tab-cableado" data-et="Capa 1 · cableado">
+            <p class="capa-curso">Sistemas de Cableado Estructurado y Fibra Óptica</p>
+            <h3>Primero, el cable.</h3>
+            <p>Un MDF en el piso 1 y un IDF en cada piso, en estrella: cobre Cat 6A F/UTP hasta cada puesto y fibra OM5 propia hacia cada piso.</p>
+            <ul class="specs"><li>92 puntos de red en 4 pisos</li><li>Troncales OM5 de 19, 22 y 26 m</li><li>Cada enlace rotulado según TIA-606-D</li></ul>
+            <div class="capa-kpi"><b>48,0 m</b><span>el enlace más largo, de 90 permitidos</span></div>
+            <a class="capa-ir" href="guia/#cableado">Ver el diseño en la guía <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </article>
+          <article class="capa-panel" role="tabpanel" id="panel-vlan" aria-labelledby="tab-vlan" data-et="Capa 2 · redes">
+            <p class="capa-curso">Redes Escalables</p>
+            <h3>Cada cosa en su red.</h3>
+            <p>Seis VLAN separan médicos, administración, pacientes, servidores, la DMZ y la gestión. Todo lo que no está permitido se bloquea por defecto.</p>
+            <ul class="specs"><li>Enrutamiento inter-VLAN con ACL L3/L4</li><li>Desde la DMZ, solo el puerto de la historia clínica</li><li>Filtro con estado en el laboratorio (nftables)</li></ul>
+            <div class="capa-kpi"><b>37/37</b><span>pruebas correctas: 24 flujos bloqueados y 13 permitidos</span></div>
+            <a class="capa-ir" href="guia/#redes">Ver la matriz en la guía <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </article>
+          <article class="capa-panel" role="tabpanel" id="panel-cluster" aria-labelledby="tab-cluster" data-et="Capa 3 · clúster">
+            <p class="capa-curso">Arquitectura de Servidores</p>
+            <h3>Si un servidor cae, el otro sigue.</h3>
+            <p>Dos nodos se vigilan con un latido. Si el activo se apaga, un árbitro decide, el caído queda aislado del disco compartido y el otro vuelve a atender solo.</p>
+            <ul class="specs"><li>Pacemaker + Corosync con árbitro de quórum</li><li>Disco compartido por iSCSI</li><li>Aislamiento con reservas SCSI-3 (fence_scsi)</li></ul>
+            <div class="capa-kpi"><b>9,63 s</b><span>de media para volver a atender · meta ≤ 5 min</span></div>
+            <a class="capa-ir" href="guia/#cluster">Ver el clúster en la guía <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </article>
+          <article class="capa-panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web" data-et="Capa 4 · servicios">
+            <p class="capa-curso">Servicios de Red</p>
+            <h3>Una puerta blindada.</h3>
+            <p>El servidor web de la DMZ, sobre Red Hat Enterprise Linux, solo habla cifrado, corre confinado y deja pasar lo justo.</p>
+            <ul class="specs"><li>Solo TLS 1.3, con certificado de una CA interna</li><li>SELinux en enforcing</li><li>firewalld con zona por defecto «drop»</li></ul>
+            <div class="capa-kpi"><b>98,06 %</b><span>de conformidad CIS, desde 73,09 % · meta ≥ 85 %</span></div>
+            <a class="capa-ir" href="guia/#servicios">Ver el bastionado en la guía <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </article>
+          <article class="capa-panel" role="tabpanel" id="panel-ataque" aria-labelledby="tab-ataque" data-et="Capa 5 · hacking">
+            <p class="capa-curso">Ethical Hacking</p>
+            <h3>Lo atacamos nosotros primero.</h3>
+            <p>Gestión de vulnerabilidades y un pentest de caja gris alineados con CIS Controls v8.1, con inventario de todos los activos y reescaneo.</p>
+            <ul class="specs"><li>Nmap, testssl.sh, Nikto y Lynis</li><li>7 de 7 direcciones activas, todas del inventario</li><li>3 hallazgos medios documentados, con su remediación</li></ul>
+            <div class="capa-kpi"><b>0</b><span>vulnerabilidades críticas o altas en el reescaneo</span></div>
+            <a class="capa-ir" href="guia/#hacking">Ver el pentest en la guía <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4 · LA PRUEBA DE FUEGO: demostración automática al llegar -->
+  <section class="diapo prueba" id="prueba" data-grupo="prueba" aria-labelledby="t-prueba">
+    <div class="envoltura prueba-in">
+      <div class="prueba-texto entra" style="--i:0">
+        <p class="sobretitulo"><span class="sobre-num">03</span>La prueba de fuego</p>
+        <h2 class="titular" id="t-prueba">Le cortamos la corriente <span class="tenue">al servidor activo.</span></h2>
+        <p class="cab-lead" id="prueba-fase" aria-live="off">El otro nodo ya está atendiendo.</p>
+        <div class="acciones">
+          <button class="boton boton-secundario" id="repetir-prueba" type="button" hidden>Repetir la prueba</button>
+          <a class="boton boton-primario" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/centro#cluster" target="_blank" rel="noopener"><span>Hazlo tú en el centro</span><svg aria-hidden="true"><use href="#i-derecha"/></svg></a>
+        </div>
+      </div>
+      <div class="prueba-panel entra" style="--i:1">
+        <div class="crono"><span class="crono-num cifra" id="crono-num">9,63</span><span class="crono-u">s</span></div>
+        <p class="crono-et" id="crono-et">sin servicio, de media en 5 cortes reales</p>
+        <ol class="fases" id="fases" aria-label="Fases medidas de la recuperación">
+          <li class="hecha"><b>Detecta</b><span>no llega el latido · ~6 s</span></li>
+          <li class="hecha"><b>Decide</b><span>vota el árbitro · 0,5–5,6 s</span></li>
+          <li class="hecha"><b>Aísla</b><span>fencing del disco · &lt;&nbsp;1&nbsp;s</span></li>
+          <li class="hecha"><b>Atiende</b><span>arranca en el otro nodo · 1,2–3,5 s</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="prueba-ecg" aria-hidden="true"><svg viewBox="0 0 2400 200" preserveAspectRatio="none" id="ecg-prueba"><path class="ecg-base" d="M0 120 H2400"/><path class="ecg-traza"/></svg></div>
+    <p class="envoltura prueba-pie">Serie del 4 nov 2026: 5 apagados duros desde VMware, rango 7,64–12,28 s; máximo de 13,47 s en 20 cortes. Después del informe, con los datos de la app en el disco compartido (10 y 16 nov): 11–15 s y 0 citas perdidas.</p>
+  </section>
+
+  <!-- ============================================================ 5 · RESULTADOS: metas del proyecto contra lo medido (Tabla 2 del informe) -->
+  <section class="diapo resultados" id="resultados" data-grupo="resultados" aria-labelledby="t-resultados">
+    <div class="envoltura">
+      <div class="cab entra" style="--i:0">
+        <p class="sobretitulo"><span class="sobre-num">04</span>Resultados</p>
+        <h2 class="titular" id="t-resultados">Prometido, <span class="tenue">y medido.</span></h2>
+      </div>
+      <div class="cifras-banda entra" style="--i:1">
+        <div><b><span data-cuenta="9.63" data-decimales="2">9,63</span><small> s</small></b><span>recuperación media</span></div>
+        <div><b><span data-cuenta="98.06" data-decimales="2">98,06</span><small> %</small></b><span>conformidad CIS · web</span></div>
+        <div><b><span data-cuenta="92.1" data-decimales="2">92,10</span><small> %</small></b><span>conformidad CIS · nodos</span></div>
+        <div><b><span data-cuenta="37">37</span><small>/37</small></b><span>pruebas de red</span></div>
+        <div><b><span data-cuenta="92">92</span><small>/92</small></b><span>enlaces ≤ 90 m</span></div>
+      </div>
+      <div class="metas entra" style="--i:2" role="table" aria-label="Metas del proyecto frente a lo medido">
+        <div class="metas-fila metas-cab" role="row"><span role="columnheader">Capa</span><span role="columnheader">Antes</span><span role="columnheader">Meta</span><span role="columnheader">Medido</span><span role="columnheader">Estado</span></div>
+        <div class="metas-fila" role="row"><span role="cell"><b>Cableado</b><small>enlaces ≤ 90 m y rotulados</small></span><span role="cell" class="antes">0 %</span><span role="cell">100 %</span><span role="cell" class="medido">100 % · 92 de 92</span><span role="cell"><span class="estado ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Cumple</span></span></div>
+        <div class="metas-fila" role="row"><span role="cell"><b>Redes</b><small>tráfico no autorizado bloqueado</small></span><span role="cell" class="antes">0 % · 1 VLAN</span><span role="cell">100 % · 6 VLAN</span><span role="cell" class="medido">24 de 24 bloqueos</span><span role="cell"><span class="estado ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Cumple</span></span></div>
+        <div class="metas-fila" role="row"><span role="cell"><b>Servidores</b><small>tiempo de recuperación (RTO)</small></span><span role="cell" class="antes">&gt; 2 h</span><span role="cell">≤ 5 min</span><span role="cell" class="medido">9,63 s · máx. 13,47 s</span><span role="cell"><span class="estado ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Cumple</span></span></div>
+        <div class="metas-fila" role="row"><span role="cell"><b>Servidores</b><small>disponibilidad mensual</small></span><span role="cell" class="antes">92,5 %</span><span role="cell">≥ 99,5 %</span><span role="cell" class="medido">no medida</span><span role="cell"><span class="estado aviso">Pendiente</span></span></div>
+        <div class="metas-fila" role="row"><span role="cell"><b>Servicios</b><small>conformidad OpenSCAP (CIS)</small></span><span role="cell" class="antes">38 %</span><span role="cell">≥ 85 % · solo TLS 1.3</span><span role="cell" class="medido">98,06 % · solo TLS 1.3</span><span role="cell"><span class="estado ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Cumple</span></span></div>
+        <div class="metas-fila" role="row"><span role="cell"><b>Hacking</b><small>vulnerabilidades críticas remediadas</small></span><span role="cell" class="antes">sin inventario</span><span role="cell">100 %</span><span role="cell" class="medido">0 críticas · 0 altas</span><span role="cell"><span class="estado ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Cumple</span></span></div>
+      </div>
+      <p class="nota-honesta entra" style="--i:3">La disponibilidad mensual exige operar el servicio un mes entero: una prueba de minutos mide la recuperación, no un mes. Fuente: entregable, Tablas 2, 19, 21 y 25.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6 · CÓMO ENCAJA: arquitectura en capas (Figura 3) + papel de cada máquina -->
+  <section class="diapo arquitectura" id="arquitectura" data-grupo="resultados" aria-labelledby="t-arq">
+    <div class="envoltura arq-in">
+      <div class="cab entra" style="--i:0">
+        <p class="sobretitulo"><span class="sobre-num">05</span>Cómo encaja</p>
+        <h2 class="titular" id="t-arq">Cada capa <span class="tenue">sostiene a la siguiente.</span></h2>
+        <p class="cab-lead">Si falla una capa de abajo, las de arriba pierden su valor. Por eso se diseñan juntas, y la seguridad las verifica a todas.</p>
+      </div>
+      <div class="pila entra" style="--i:1" aria-label="Arquitectura integrada en capas">
+        <div class="pila-capas">
+          <div class="pila-capa" style="--c:var(--pulso)"><b>Servicios bastionados</b><span>portal web con TLS 1.3, SELinux y firewalld</span><em>OE4</em></div>
+          <div class="pila-capa" style="--c:var(--dato)"><b>Clúster de alta disponibilidad</b><span>dos nodos, disco compartido, árbitro y fencing</span><em>OE3</em></div>
+          <div class="pila-capa" style="--c:#B794F6"><b>Red segmentada</b><span>6 VLAN, enrutamiento inter-VLAN y ACL</span><em>OE2</em></div>
+          <div class="pila-capa" style="--c:#FFB347"><b>Capa física normada</b><span>Cat 6A F/UTP, fibra OM5, MDF + 3 IDF</span><em>OE1</em></div>
+        </div>
+        <div class="pila-transversal"><b>Ciberseguridad</b><span>CIS Controls v8.1 · pentest y reescaneo</span><em>OE5</em></div>
+      </div>
+      <ul class="maquinas-rol entra" style="--i:2" aria-label="Papel de cada máquina del laboratorio">
+        <li><b>almacen</b><span>disco compartido, árbitro de quórum y enrutador entre VLAN</span></li>
+        <li><b>nodo1 · nodo2</b><span>el clúster: portal y app; si uno cae, el otro sigue</span></li>
+        <li><b>web-dmz</b><span>servidor web bastionado de la DMZ (Red Hat)</span></li>
+        <li><b>cliente</b><span>un equipo por VLAN, sondas de medición y pruebas</span></li>
+        <li><b>anfitrión</b><span>la laptop: VMware y el centro de control</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7 · INVERSIÓN: presupuesto referencial del cableado (Tablas 14–16) -->
+  <section class="diapo inversion" id="inversion" data-grupo="inversion" aria-labelledby="t-inv">
+    <div class="envoltura">
+      <div class="cab entra" style="--i:0">
+        <p class="sobretitulo"><span class="sobre-num">06</span>Inversión</p>
+        <h2 class="titular" id="t-inv">Lo que cuesta <span class="tenue">hacerlo bien.</span></h2>
+      </div>
+      <div class="inv-grid">
+        <article class="inv-precio entra" style="--i:1">
+          <p class="inv-et">Cableado estructurado completo · 4 pisos</p>
+          <p class="inv-monto"><small>S/</small><span>55&nbsp;626</span></p>
+          <p class="inv-sub"><b>S/ 604,6</b> por punto de red · 92 puntos</p>
+          <ul class="inv-incluye">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cobre Cat 6A F/UTP y 92 salidas</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Backbone de fibra OM5 por piso</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>MDF, 3 IDF, switches y UPS</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Puesta a tierra y rotulado</li>
+          </ul>
+          <p class="nota">Estimación de diseño académico: precios referenciales sin IGV, sin mano de obra ni certificación de campo.</p>
+        </article>
+        <article class="inv-desglose entra" style="--i:2">
+          <p class="inv-et">¿En qué se va cada sol?</p>
+          <div class="inv-barra" aria-hidden="true">
+            <i style="--p:23.1;--c:#6CC4FF"></i><i style="--p:21.6;--c:#3DDBA5"></i><i style="--p:21.0;--c:#B794F6"></i><i style="--p:18.0;--c:#FFB347"></i><i style="--p:7.8;--c:#FF8A5B"></i><i style="--p:5.3;--c:#8A98A8"></i><i style="--p:3.3;--c:#E5C07B"></i>
+          </div>
+          <ul class="inv-lista">
+            <li style="--c:#6CC4FF"><span>Canalización del horizontal</span><b>S/ 12 848</b><em>23,1 %</em></li>
+            <li style="--c:#3DDBA5"><span>Equipos activos de red</span><b>S/ 12 000</b><em>21,6 %</em></li>
+            <li style="--c:#B794F6"><span>Cableado horizontal (cobre)</span><b>S/ 11 676</b><em>21,0 %</em></li>
+            <li style="--c:#FFB347"><span>Cuartos de telecomunicaciones</span><b>S/ 10 024</b><em>18,0 %</em></li>
+            <li style="--c:#FF8A5B"><span>Backbone vertical (fibra)</span><b>S/ 4 340</b><em>7,8 %</em></li>
+            <li style="--c:#8A98A8"><span>Área de trabajo</span><b>S/ 2 928</b><em>5,3 %</em></li>
+            <li style="--c:#E5C07B"><span>Puesta a tierra y administración</span><b>S/ 1 810</b><em>3,3 %</em></li>
+          </ul>
+        </article>
+        <article class="inv-extra entra" style="--i:3">
+          <div><b>S/ 0</b><span>en licencias: software libre, académico o con la suscripción gratuita de desarrollador de RHEL</span></div>
+          <div><b>1 laptop</b><span>con 22,8 GB de RAM mueve las 5 máquinas a la vez y aún le sobran 10,1 GB</span></div>
+          <div><b>16 semanas</b><span>de proyecto: diseño, laboratorio y validación de cada capa</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 8 · LA DEMO: destinos -->
+  <section class="diapo demo" id="demo" data-grupo="demo" aria-labelledby="t-demo">
+    <div class="envoltura">
+      <div class="cab entra" style="--i:0">
+        <p class="sobretitulo"><span class="sobre-num">07</span>La demo</p>
+        <h2 class="titular" id="t-demo">No lo creas. <span class="tenue">Ábrelo.</span></h2>
+        <p class="cab-lead">Todo corre ahora en cinco máquinas virtuales de la laptop del equipo. Desde otro dispositivo se ve en vivo; cortar un nodo o lanzar un ataque pide la clave de presentador.</p>
+      </div>
+      <div class="destinos">
+        <a class="tile destino d-3d entra" style="--i:1" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/consola-3d.html" target="_blank" rel="noopener">
+          <canvas class="mini-red" id="red-mini" aria-hidden="true"></canvas>
+          <span class="icono"><svg aria-hidden="true"><use href="#i-cubo"/></svg></span>
+          <h3>Consola 3D en vivo</h3>
+          <p>La sede, las VLAN, el clúster y el cableado en 3D, con CPU, RAM y red reales.</p>
+          <span class="meta"><span class="punto ok"></span>11 apartados · telemetría cada 2 s</span>
+          <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="tile destino entra" style="--i:2" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/centro#panorama" target="_blank" rel="noopener">
+          <span class="icono"><svg aria-hidden="true"><use href="#i-pulso"/></svg></span>
+          <h3>Centro de control</h3>
+          <svg class="mini-spark" viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true"><path id="spark-cpu" d="M0 40 H200"/></svg>
+          <p>Clúster, almacén, red, servicios y eventos. <span class="nota" id="spark-et">CPU media en vivo</span></p>
+          <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="tile destino entra" style="--i:3;--tono:var(--pulso)" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/portal/" target="_blank" rel="noopener">
+          <span class="icono"><svg aria-hidden="true"><use href="#i-portal"/></svg></span>
+          <h3>Portal de pacientes</h3>
+          <p>Reservar una cita y el triaje, como lo vería un paciente.</p>
+          <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="tile destino entra" style="--i:4;--tono:var(--falla)" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/centro#laboratorio" target="_blank" rel="noopener">
+          <span class="icono"><svg aria-hidden="true"><use href="#i-mira"/></svg></span>
+          <h3>Laboratorio de hacking</h3>
+          <p>Seis ataques controlados y la defensa que detiene a cada uno.</p>
+          <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="tile destino entra" style="--i:5;--tono:var(--dato)" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/centro#owasp" target="_blank" rel="noopener">
+          <span class="icono"><svg aria-hidden="true"><use href="#i-escudo"/></svg></span>
+          <h3>Postura OWASP</h3>
+          <p>Las 10 categorías del Top 10:2025, con su evidencia.</p>
+          <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+        </a>
+        <a class="tile destino d-ancha entra" style="--i:6;--tono:var(--dato)" href="guia/">
+          <span class="icono"><svg aria-hidden="true"><use href="#i-libro"/></svg></span>
+          <h3>Guía paso a paso</h3>
+          <p>Cómo usar la demo, cómo se levanta y un capítulo por curso, con los comandos reales.</p>
+          <svg class="flecha" aria-hidden="true"><use href="#i-flecha"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 9 · EN VIVO: las 5 máquinas + compartir + presentador -->
+  <section class="diapo en-vivo" id="en-vivo" data-grupo="demo" aria-labelledby="estado-titulo">
+    <div class="envoltura">
+      <div class="cab entra" style="--i:0">
+        <p class="sobretitulo"><span class="sobre-num">08</span>En vivo</p>
+        <h2 class="titular" id="estado-titulo">Leyendo el laboratorio…</h2>
+        <p class="cab-lead" id="estado-sub">&nbsp;</p>
+      </div>
+      <div class="vivo-grid">
+        <div class="ficha tarjeta entra" style="--i:1">
+          <div class="ficha-cab">
+            <div class="contador-caja"><span class="contador cifra" id="contador">–/5</span><span class="nota">máquinas encendidas</span></div>
+            <div class="meta-barra" role="progressbar" aria-label="Máquinas encendidas" aria-valuemin="0" aria-valuemax="5" id="barra-wrap"><span id="barra-maquinas"></span></div>
+          </div>
+          <ul class="maquinas" id="maquinas" aria-live="off">
+            <li class="maq esqueleto"></li><li class="maq esqueleto"></li><li class="maq esqueleto"></li><li class="maq esqueleto"></li><li class="maq esqueleto"></li>
+          </ul>
+          <p class="nota" id="tele-pie">CPU, RAM y red llegan cada 2 s desde el agente de cada máquina.</p>
+        </div>
+        <div class="vivo-lado">
+          <article class="tarjeta entra" style="--i:2"><h3 class="tarjeta-tit"><svg aria-hidden="true"><use href="#i-globo"/></svg>Síguela desde otro dispositivo</h3><div id="internet"><div class="esqueleto-linea"></div></div></article>
+          <article class="tarjeta entra" style="--i:3"><h3 class="tarjeta-tit"><svg aria-hidden="true"><use href="#i-micro"/></svg>Modo presentador</h3><div id="presentador"><div class="esqueleto-linea"></div></div></article>
+        </div>
+      </div>
+      <p class="nota cuentas-nota">Túnel cifrado saliente (Cloudflare, y ngrok como dirección fija): no se abre ningún puerto de la laptop del equipo. Las cuentas de prueba del portal no se muestran aquí; los datos son ficticios.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 10 · TRANSPARENCIA: preguntas y límites declarados -->
+  <section class="diapo preguntas" id="preguntas" data-grupo="equipo" aria-labelledby="t-preg">
+    <div class="envoltura preg-in">
+      <div class="cab entra" style="--i:0">
+        <p class="sobretitulo"><span class="sobre-num">09</span>Sin letra chica</p>
+        <h2 class="titular" id="t-preg">Lo que sí probamos, <span class="tenue">y lo que no.</span></h2>
+        <p class="cab-lead">Un producto serio declara sus límites. Estos son los nuestros, tal como figuran en el informe.</p>
+      </div>
+      <div class="faq entra" style="--i:1">
+        <details><summary>¿El cableado está certificado?<svg aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Se entrega como diseño, metrado y presupuesto, con validación documental: los 92 enlaces miden menos de 90 m y todos llevan su código TIA-606-D. La certificación con equipos de campo queda fuera del alcance.</p></details>
+        <details><summary>¿Se alcanzó el 99,5 % de disponibilidad mensual?<svg aria-hidden="true"><use href="#i-mas"/></svg></summary><p>No se midió: exige operar el servicio un mes entero. Lo que sí se midió es la recuperación: 9,63 s de media y 13,47 s como máximo en 20 cortes, frente a una meta de 5 minutos.</p></details>
+        <details><summary>¿Qué pasa si se cae el servidor de almacenamiento?<svg aria-hidden="true"><use href="#i-mas"/></svg></summary><p>En esta prueba de concepto es un punto único de falla. En producción se resuelve con una cabina de almacenamiento con controladoras duplicadas y rutas múltiples (multipath).</p></details>
+        <details><summary>¿Quedan vulnerabilidades abiertas?<svg aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Ninguna crítica ni alta. Quedan tres de severidad media, en el servidor de almacenamiento y en el parcheo de los nodos, documentadas con su remediación propuesta.</p></details>
+        <details><summary>¿El clúster mueve máquinas virtuales completas?<svg aria-hidden="true"><use href="#i-mas"/></svg></summary><p>En el laboratorio protege la IP flotante, la dirección del portal en la DMZ y el servicio web, no máquinas virtuales completas. El mecanismo de conmutación es el mismo; la migración de VM no se verificó.</p></details>
+        <details><summary>¿Y la red en Cisco Packet Tracer?<svg aria-hidden="true"><use href="#i-mas"/></svg></summary><p>El informe la deja pendiente: la matriz se verificó sobre las máquinas virtuales (37/37). Después del informe, el 10 nov 2026, la configuración Cisco pasó 7 de 7 pruebas en Packet Tracer 9.0.1.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 11 · EQUIPO: integrantes y docentes del entregable -->
+  <section class="diapo equipo-sec" id="equipo" data-grupo="equipo" aria-labelledby="t-equipo">
+    <div class="envoltura">
+      <div class="cab entra" style="--i:0">
+        <p class="sobretitulo"><span class="sobre-num">10</span>El equipo</p>
+        <h2 class="titular" id="t-equipo">Las personas <span class="tenue">detrás de SaludTech.</span></h2>
+      </div>
+      <ol class="equipo entra" style="--i:1" aria-label="Integrantes">
+        <li><span class="equipo-nombre">Espinal <span class="tenue">Aquino</span></span></li>
+        <li><span class="equipo-nombre">Buendía <span class="tenue">Ramírez</span></span></li>
+        <li><span class="equipo-nombre">Michue <span class="tenue">Morales</span></span></li>
+        <li><span class="equipo-nombre">Moscoso <span class="tenue">Valdivia</span></span></li>
+      </ol>
+      <div class="docentes entra" style="--i:2">
+        <p class="inv-et">Proyecto Integrador · TECSUP · Administración de Redes y Comunicaciones · docentes</p>
+        <ul>
+          <li><b>Juan Velarde</b><span>Cableado Estructurado y Fibra Óptica</span></li>
+          <li><b>Juan Urbina</b><span>Redes Escalables</span></li>
+          <li><b>Teobaldo Díaz</b><span>Arquitectura de Servidores</span></li>
+          <li><b>Antonio Cueva</b><span>Servicios de Red</span></li>
+          <li><b>Alexander Sotil</b><span>Ethical Hacking</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 12 · CIERRE -->
+  <section class="diapo cierre" id="cierre" data-grupo="equipo" aria-labelledby="t-cierre">
+    <div class="envoltura cierre-in">
+      <h2 id="t-cierre" class="cierre-titular entra" style="--i:0">Apágalo. <span class="acento">Sigue</span> funcionando.</h2>
+      <p class="cab-lead entra" style="--i:1">Pruébalo tú mismo: corta un nodo desde el centro de control y mira el cronómetro.</p>
+      <div class="acciones entra" style="--i:2">
+        <a class="boton boton-primario boton-grande" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/centro#cluster" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pulso"/></svg>Abrir el centro de control</a>
+        <a class="boton boton-secundario boton-grande" href="https://doorman-cuddly-scoundrel.ngrok-free.dev/consola-3d.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Ver la consola 3D</a>
+      </div>
+    </div>
+    <footer class="pie pie-cierre">
+      <div class="envoltura pie-fila">
+        <span><b>SaludTech Perú S.A.C.</b> es un caso de estudio del Proyecto Integrador TECSUP 2026, con datos ficticios de laboratorio.</span>
+        <span>Todo se sirve desde la laptop del equipo, sin depender de internet.</span>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<div class="aviso-flotante" id="aviso" role="status" aria-live="polite" hidden><span id="aviso-txt"></span></div>
+<script src="vendor/saludtech/pulso.js"></script>
+<script src="vendor/saludtech/red-nodos.js"></script>
+<script src="inicio.js"></script>
+<script src="inicio-mov.js"></script>
+</body>
+</html>
